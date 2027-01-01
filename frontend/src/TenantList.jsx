@@ -12,7 +12,7 @@ function TenantList() {
 
     async function loadTenants() {
       try {
-        const response = await fetch('/api/tenants', { signal: controller.signal })
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tenants`, { signal: controller.signal })
         if (!response.ok) throw new Error(`Request failed (${response.status})`)
         setTenants(await response.json())
       } catch (err) {
